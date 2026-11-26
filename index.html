@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layering Prompts - VET Administration Edition</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#1f2a52',
+                        teal: '#00bec7',
+                        lightBlue: '#d2f0f0',
+                        grey: '#abb5bf'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Highlight states for the Prompt Analysis Canvas in Tab 1 */
+        .highlight-active {
+            background-color: #d2f0f0;
+            color: #1f2a52 !important; /* Forces dark text for high contrast readability */
+            font-weight: 600;
+            border-radius: 4px;
+            padding: 2px 5px;
+            transition: all 0.3s ease;
+        }
+        .highlight-inactive {
+            background-color: transparent;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-navy font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Header & Top Tab Navigation -->
+    <header class="bg-navy text-white pt-6 pb-0 shadow-md border-b-4 border-teal">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wide mb-2">AI Prompts for VET Administration</h1>
+            <p class="text-sm md:text-base text-lightBlue/90 mb-6">Practical prompt layering for student services, enrolments, front-counter communications, and RTO office compliance.</p>
+            
+            <!-- Main Navigation Across the Top -->
+            <nav class="flex flex-row flex-wrap gap-2 md:gap-3" aria-label="Prompt Layering Sections">
+                <button type="button" id="btn-tab-1" onclick="switchTab('tab-1')" class="tab-btn bg-teal text-white px-4 md:px-5 py-2.5 rounded-t-lg shadow-md hover:bg-teal/90 transition font-semibold text-sm md:text-base">
+                    1. The Art of Layering
+                </button>
+                <button type="button" id="btn-tab-2" onclick="switchTab('tab-2')" class="tab-btn bg-white/10 text-white px-4 md:px-5 py-2.5 rounded-t-lg hover:bg-white/20 transition font-medium text-sm md:text-base">
+                    2. Critical Thinking
+                </button>
+                <button type="button" id="btn-tab-3" onclick="switchTab('tab-3')" class="tab-btn bg-white/10 text-white px-4 md:px-5 py-2.5 rounded-t-lg hover:bg-white/20 transition font-medium text-sm md:text-base">
+                    3. Communication Science
+                </button>
+                <button type="button" id="btn-tab-4" onclick="switchTab('tab-4')" class="tab-btn bg-white/10 text-white px-4 md:px-5 py-2.5 rounded-t-lg hover:bg-white/20 transition font-medium text-sm md:text-base">
+                    4. RTO Compliance
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="flex-grow flex flex-col max-w-7xl mx-auto w-full p-4 md:p-6">
+        <main class="w-full bg-white rounded-xl shadow-lg p-5 sm:p-6 md:p-10 border border-grey/30">
+            
+            <!-- TAB 1: Strategic Layering for VET Administration -->
+            <div id="tab-1" class="tab-content active">
+                <h2 class="text-2xl md:text-3xl font-bold text-teal mb-4 border-b-2 border-lightBlue pb-2">Strategic Layering for VET Admin</h2>
+                <p class="text-base md:text-lg mb-6 text-gray-700">
+                    Build your administrative prompts step by step by adding clear layers of role, RTO policy rules, recipient tone, and formatting so the AI produces accurate, ready-to-use office documents.
+                </p>
+                
+                <div class="bg-navy text-white p-5 md:p-6 rounded-xl shadow-inner mb-2">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center gap-2 text-lightBlue">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                        Prompt Analysis Canvas
+                    </h3>
+                    <p class="mb-6 text-sm text-grey">Select each layer below to see how a well-structured RTO administration prompt is assembled.</p>
+                    
+                    <!-- Inner Split Layout: Left Nav + Right Text Box -->
+                    <div class="flex flex-col md:flex-row gap-6">
+                        
+                        <!-- Left-Hand Navigation for Canvas -->
+                        <div class="w-full md:w-1/3 lg:w-1/4 flex flex-col gap-3">
+                            <button type="button" id="btn-role" onclick="highlight('role')" class="canvas-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                1. Role &amp; Task
+                            </button>
+                            <button type="button" id="btn-frameworks" onclick="highlight('frameworks')" class="canvas-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                2. Rules &amp; Privacy
+                            </button>
+                            <button type="button" id="btn-tone" onclick="highlight('tone')" class="canvas-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                3. Tone &amp; Style
+                            </button>
+                            <button type="button" id="btn-output" onclick="highlight('output')" class="canvas-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                4. Output Details
+                            </button>
+                            
+                            <div class="mt-2 md:mt-4 border-t border-white/10 pt-4">
+                                <button type="button" onclick="highlight('reset')" class="w-full bg-grey/20 text-grey border border-grey px-4 py-2.5 rounded-lg hover:bg-grey hover:text-navy transition text-left font-medium">
+                                    Reset Prompt
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right-Hand Prompt Text Box -->
+                        <div class="w-full md:w-2/3 lg:w-3/4 bg-white/10 p-5 md:p-6 rounded-lg border border-white/20 text-base md:text-lg leading-relaxed font-light shadow-inner">
+                            <span id="role" class="prompt-segment highlight-inactive">You are an experienced RTO Student Administration Officer drafting a pre-induction follow-up pack for newly enrolled apprentices who still have incomplete enrolment paperwork.</span> 
+                            <span id="frameworks" class="prompt-segment highlight-inactive">Ensure all instructions align with Australian VET enrolment requirements, including Unique Student Identifier (USI) verification, AVETMISS mandatory data collection, and the Australian Privacy Principles. Use [square brackets] as placeholders for all personal student details so privacy is protected.</span> 
+                            <span id="tone" class="prompt-segment highlight-inactive">Keep the tone warm, welcoming, and reassuring rather than bureaucratic. Use Australian English and write in plain, accessible language suitable for school-leavers and first-year apprentices reading on their phones.</span> 
+                            <span id="output" class="prompt-segment highlight-inactive">Provide two sections: first, a concise student email with a numbered 3-step action list explaining how to submit outstanding items via our secure student portal before Day 1; second, an internal admin verification table with columns for Document Type, SMS Status, and Admin Sign-off.</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Critical Thinking Skills for VET Admin -->
+            <div id="tab-2" class="tab-content">
+                <h2 class="text-2xl md:text-3xl font-bold text-teal mb-4 border-b-2 border-lightBlue pb-2">Critical Thinking Skills</h2>
+                <p class="text-base md:text-lg mb-6 text-gray-700">
+                    Apply Socratic questioning to test and refine your administrative prompts—catching policy gaps, privacy risks, and confusing jargon before anything reaches a student or employer.
+                </p>
+                
+                <div class="bg-navy text-white p-5 md:p-6 rounded-xl shadow-inner mb-2">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center gap-2 text-lightBlue">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Socratic Questioning Canvas
+                    </h3>
+                    <p class="mb-6 text-sm text-grey">Select a questioning angle below to see how it sharpens everyday RTO administration tasks.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6">
+                        
+                        <!-- Left-Hand Navigation for Socratic Canvas -->
+                        <div class="w-full md:w-1/3 lg:w-1/4 flex flex-col gap-3">
+                            <button type="button" id="btn-socratic-1" onclick="showSocratic(1)" class="socratic-btn bg-teal text-white border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                1. Clarification
+                            </button>
+                            <button type="button" id="btn-socratic-2" onclick="showSocratic(2)" class="socratic-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                2. Assumptions
+                            </button>
+                            <button type="button" id="btn-socratic-3" onclick="showSocratic(3)" class="socratic-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                3. Evidence
+                            </button>
+                            <button type="button" id="btn-socratic-4" onclick="showSocratic(4)" class="socratic-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                4. Perspectives
+                            </button>
+                            <button type="button" id="btn-socratic-5" onclick="showSocratic(5)" class="socratic-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                5. Implications
+                            </button>
+                            <button type="button" id="btn-socratic-6" onclick="showSocratic(6)" class="socratic-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                6. The Core Problem
+                            </button>
+                        </div>
+
+                        <!-- Right-Hand Content Box -->
+                        <div class="w-full md:w-2/3 lg:w-3/4 bg-white/10 p-5 md:p-6 rounded-lg border border-white/20 text-base md:text-lg leading-relaxed font-light shadow-inner">
+                            <div id="content-socratic-1" class="socratic-content block">
+                                <strong class="text-xl text-lightBlue block mb-2">What exact details are missing before we draft?</strong>
+                                <p class="mb-4">Prompt the AI to ask you clarifying questions about your RTO's specific policy rules before it guesses or invents procedures.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Example VET Admin Prompt</span>
+                                    "Before drafting a response to a student requesting a course withdrawal and fee refund, ask me 4 clarifying questions about our RTO's census/cut-off dates, cooling-off period, and required withdrawal form."
+                                </div>
+                            </div>
+                            
+                            <div id="content-socratic-2" class="socratic-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">What are we taking for granted here?</strong>
+                                <p class="mb-4">Identify hidden assumptions in student instructions—such as assuming every new learner knows what a USI is or has access to a desktop printer.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Example VET Admin Prompt</span>
+                                    "Review our draft 'How to Enrol Online' email. What assumptions are we making about a new student's digital confidence, understanding of VET acronyms, or access to a computer versus a mobile phone?"
+                                </div>
+                            </div>
+
+                            <div id="content-socratic-3" class="socratic-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">What verified records back this up?</strong>
+                                <p class="mb-4">Ensure administrative checklists and student updates rely strictly on verifiable documentation in your Student Management System (SMS).</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Example VET Admin Prompt</span>
+                                    "We are creating an internal admin SOP for processing Credit Transfer applications. List the exact administrative evidence admin staff must sight and verify (e.g., authenticated USI transcript or verified certificate) before recording the outcome in the SMS."
+                                </div>
+                            </div>
+
+                            <div id="content-socratic-4" class="socratic-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">How will different recipients read this?</strong>
+                                <p class="mb-4">Check how your message will land with different stakeholders—such as a worried teenager, a parent, or a time-poor host employer.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Example VET Admin Prompt</span>
+                                    "How might a worried parent or a busy trades employer interpret this overdue Training Plan sign-off notice? Rewrite it in two versions—one supportive update for parents/students, and one brief action summary for employers."
+                                </div>
+                            </div>
+
+                            <div id="content-socratic-5" class="socratic-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">If we change this admin workflow, what follows?</strong>
+                                <p class="mb-4">Spot operational bottlenecks or privacy risks before rolling out a new office process or student form.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Example VET Admin Prompt</span>
+                                    "If we ask students to email photos of their driver's licence and Medicare card to our shared reception inbox instead of uploading via the secure portal, what are the privacy and record-keeping implications?"
+                                </div>
+                            </div>
+
+                            <div id="content-socratic-6" class="socratic-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">Are we solving the real admin bottleneck?</strong>
+                                <p class="mb-4">Use the AI to step back from repetitive admin chasing and fix the root cause of student confusion.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Example VET Admin Prompt</span>
+                                    "Instead of writing a sterner third reminder email for unverified USI name mismatches, help me review the wording on our enrolment form to see why students keep entering nicknames instead of their legal ID name."
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Communication Science Principles for VET Admin -->
+            <div id="tab-3" class="tab-content">
+                <h2 class="text-2xl md:text-3xl font-bold text-teal mb-4 border-b-2 border-lightBlue pb-2">Communication Science Principles</h2>
+                <p class="text-base md:text-lg mb-6 text-gray-700">
+                    Embed behavioural and clear-communication principles into your prompts so students actually read your messages, complete paperwork on time, and feel supported at the front counter.
+                </p>
+                
+                <div class="bg-navy text-white p-5 md:p-6 rounded-xl shadow-inner mb-2">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center gap-2 text-lightBlue">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                        </svg>
+                        Service &amp; Clarity Prompt Canvas
+                    </h3>
+                    <p class="mb-6 text-sm text-grey">Select a communication principle below to see how to prompt for clearer RTO admin interactions.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6">
+                        
+                        <!-- Left-Hand Navigation for Communication Canvas -->
+                        <div class="w-full md:w-1/3 lg:w-1/4 flex flex-col gap-3">
+                            <button type="button" id="btn-science-1" onclick="showScience(1)" class="science-btn bg-teal text-white border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                1. Frictionless Action
+                            </button>
+                            <button type="button" id="btn-science-2" onclick="showScience(2)" class="science-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                2. Cognitive Load
+                            </button>
+                            <button type="button" id="btn-science-3" onclick="showScience(3)" class="science-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                3. Audience Tailoring
+                            </button>
+                            <button type="button" id="btn-science-4" onclick="showScience(4)" class="science-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                4. De-escalation
+                            </button>
+                            <button type="button" id="btn-science-5" onclick="showScience(5)" class="science-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                5. Proactive Clarity
+                            </button>
+                        </div>
+
+                        <!-- Right-Hand Content Box -->
+                        <div class="w-full md:w-2/3 lg:w-3/4 bg-white/10 p-5 md:p-6 rounded-lg border border-white/20 text-base md:text-lg leading-relaxed font-light shadow-inner">
+                            <div id="content-science-1" class="science-content block">
+                                <strong class="text-xl text-lightBlue block mb-2">Making Next Steps Effortless</strong>
+                                <p class="mb-4">Busy students and apprentices delay tasks when instructions feel vague. Put the exact action, link placeholder, and due date upfront.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "Rewrite this enrolment confirmation email so the single most important action—completing the online Language, Literacy and Numeracy (LLN) check by Friday—appears in the first two lines with a clear 3-step guide."
+                                </div>
+                            </div>
+                            
+                            <div id="content-science-2" class="science-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">Managing Cognitive Load</strong>
+                                <p class="mb-4">Translate dense RTO policies, fee schedules, and Student Handbook clauses into scannable plain-English summaries.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "Turn our formal 600-word Fee Payment and Refund Policy excerpt into a plain-English 'Key Things to Know Before You Enrol' summary box. Keep sentences under 15 words and use clear headings."
+                                </div>
+                            </div>
+
+                            <div id="content-science-3" class="science-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">Tailoring to the Recipient</strong>
+                                <p class="mb-4">Adjust the level of detail and terminology depending on whether you are messaging a student, trainer, parent, or employer.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "We have a last-minute room and timetable change for next week's block release. Draft a short SMS text message (under 160 characters) for apprentices, and a polite email notification for their host employers."
+                                </div>
+                            </div>
+
+                            <div id="content-science-4" class="science-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">Empathy &amp; Front-Counter De-escalation</strong>
+                                <p class="mb-4">Acknowledge stress first when delivering unwelcome administrative news (like a certificate hold or overdue fee) so students stay cooperative.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "Draft a calm, empathetic email and phone script for reception staff explaining to a stressed student why their Statement of Attainment cannot be released until their final fee instalment clears, including who to contact for a payment plan."
+                                </div>
+                            </div>
+
+                            <div id="content-science-5" class="science-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">Preventing Repeat Counter Enquiries</strong>
+                                <p class="mb-4">Anticipate the top follow-up questions students always ask on Day 1 so your welcome packs answer them upfront.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "Review this campus orientation welcome email. Suggest 4 quick FAQ bullet points to add at the bottom covering parking, PPE requirements, start times, and where to check in at Student Services."
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: RTO Admin Compliance Alignment -->
+            <div id="tab-4" class="tab-content">
+                <h2 class="text-2xl md:text-3xl font-bold text-teal mb-4 border-b-2 border-lightBlue pb-2">RTO Admin Compliance Alignment</h2>
+                <p class="text-base md:text-lg mb-6 text-gray-700">
+                    Layer administrative compliance guardrails into your prompts so your office templates, student records, and transition notices stay audit-ready and aligned with Australian VET regulations.
+                </p>
+                
+                <div class="bg-navy text-white p-5 md:p-6 rounded-xl shadow-inner mb-2">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center gap-2 text-lightBlue">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Admin Compliance &amp; Records Canvas
+                    </h3>
+                    <p class="mb-6 text-sm text-grey">Select a compliance area below to see how VET admin staff can safely use AI to support audit-ready operations.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6">
+                        
+                        <!-- Left-Hand Navigation for Admin Compliance Canvas -->
+                        <div class="w-full md:w-1/3 lg:w-1/4 flex flex-col gap-3">
+                            <button type="button" id="btn-industry-1" onclick="showIndustry(1)" class="industry-btn bg-teal text-white border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                1. Privacy &amp; Student Info
+                            </button>
+                            <button type="button" id="btn-industry-2" onclick="showIndustry(2)" class="industry-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                2. Transition Admin
+                            </button>
+                            <button type="button" id="btn-industry-3" onclick="showIndustry(3)" class="industry-btn bg-teal/20 text-teal border border-teal px-4 py-3 rounded-lg hover:bg-teal hover:text-white transition text-left font-medium">
+                                3. Issuance &amp; AVETMISS
+                            </button>
+                        </div>
+
+                        <!-- Right-Hand Content Box -->
+                        <div class="w-full md:w-2/3 lg:w-3/4 bg-white/10 p-5 md:p-6 rounded-lg border border-white/20 text-base md:text-lg leading-relaxed font-light shadow-inner">
+                            <div id="content-industry-1" class="industry-content block">
+                                <strong class="text-xl text-lightBlue block mb-2">Privacy, Pre-Enrolment &amp; Regulatory Standards</strong>
+                                <p class="mb-4">Keep pre-enrolment information transparent and accurate under the Standards for RTOs, while never pasting real student personal data into public AI tools.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "Audit our draft Course Information Brochure checklist to ensure it covers all required pre-enrolment disclosures for prospective students (fees, delivery mode, support services, USI requirement, and complaints/appeals), without using misleading marketing guarantees."
+                                </div>
+                            </div>
+                            
+                            <div id="content-industry-2" class="industry-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">Qualification Teach-Out &amp; Transition Admin</strong>
+                                <p class="mb-4">When a qualification is superseded on training.gov.au, coordinate student notifications, enrolment cut-offs, and SMS tracking smoothly.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "A qualification on our scope has been superseded with a 12-month teach-out period. Create an internal admin task checklist (updating website brochures, enrolment forms, and SMS intakes) plus a plain-English transition letter template for current students using [placeholders]."
+                                </div>
+                            </div>
+
+                            <div id="content-industry-3" class="industry-content hidden">
+                                <strong class="text-xl text-lightBlue block mb-2">Certificate Issuance, USIs &amp; AVETMISS Checks</strong>
+                                <p class="mb-4">Build thorough quality-control checklists so AQF certificates and Statements of Attainment are issued accurately within the 30-calendar-day timeframe.</p>
+                                <div class="bg-navy/50 p-4 rounded-lg border-l-4 border-teal text-base">
+                                    <span class="text-grey block mb-1 uppercase text-xs font-bold tracking-wider">Prompt Example</span>
+                                    "Create a step-by-step pre-issuance quality checklist for our admin team before generating AQF Qualifications or Statements of Attainment—covering verified USI check, completed AVETMISS fields, trainer sign-off in the SMS, fee clearance, and the 30-day issuance deadline."
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        /**
+         * Highlights the selected prompt segment in Tab 1 (Prompt Analysis Canvas)
+         * or resets all segments to their default state.
+         * @param {string} section - ID of the span to highlight ('role', 'frameworks', 'tone', 'output', or 'reset')
+         */
+        function highlight(section) {
+            // Reset all text highlights
+            document.querySelectorAll('.prompt-segment').forEach(el => {
+                el.classList.remove('highlight-active');
+                el.classList.add('highlight-inactive');
+            });
+            
+            // Reset all canvas button styles
+            document.querySelectorAll('.canvas-btn').forEach(el => {
+                el.classList.remove('bg-teal', 'text-white');
+                el.classList.add('bg-teal/20', 'text-teal');
+            });
+
+            // Apply highlight to target text and its corresponding button
+            if (section !== 'reset') {
+                const target = document.getElementById(section);
+                const targetBtn = document.getElementById('btn-' + section);
+                
+                if (target) {
+                    target.classList.remove('highlight-inactive');
+                    target.classList.add('highlight-active');
+                }
+                
+                if (targetBtn) {
+                    targetBtn.classList.remove('bg-teal/20', 'text-teal');
+                    targetBtn.classList.add('bg-teal', 'text-white');
+                }
+            }
+        }
+
+        /**
+         * Switches active panel in Tab 2 (Socratic Questioning Canvas)
+         * @param {number} id - Panel index (1 to 6)
+         */
+        function showSocratic(id) {
+            document.querySelectorAll('.socratic-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            document.querySelectorAll('.socratic-btn').forEach(el => {
+                el.classList.remove('bg-teal', 'text-white');
+                el.classList.add('bg-teal/20', 'text-teal');
+            });
+
+            const content = document.getElementById('content-socratic-' + id);
+            if (content) {
+                content.classList.remove('hidden');
+                content.classList.add('block');
+            }
+            
+            const btn = document.getElementById('btn-socratic-' + id);
+            if (btn) {
+                btn.classList.remove('bg-teal/20', 'text-teal');
+                btn.classList.add('bg-teal', 'text-white');
+            }
+        }
+
+        /**
+         * Switches active panel in Tab 3 (Service & Clarity Prompt Canvas)
+         * @param {number} id - Panel index (1 to 5)
+         */
+        function showScience(id) {
+            document.querySelectorAll('.science-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            document.querySelectorAll('.science-btn').forEach(el => {
+                el.classList.remove('bg-teal', 'text-white');
+                el.classList.add('bg-teal/20', 'text-teal');
+            });
+
+            const content = document.getElementById('content-science-' + id);
+            if (content) {
+                content.classList.remove('hidden');
+                content.classList.add('block');
+            }
+            
+            const btn = document.getElementById('btn-science-' + id);
+            if (btn) {
+                btn.classList.remove('bg-teal/20', 'text-teal');
+                btn.classList.add('bg-teal', 'text-white');
+            }
+        }
+
+        /**
+         * Switches active panel in Tab 4 (Admin Compliance & Records Canvas)
+         * @param {number} id - Panel index (1 to 3)
+         */
+        function showIndustry(id) {
+            document.querySelectorAll('.industry-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            document.querySelectorAll('.industry-btn').forEach(el => {
+                el.classList.remove('bg-teal', 'text-white');
+                el.classList.add('bg-teal/20', 'text-teal');
+            });
+
+            const content = document.getElementById('content-industry-' + id);
+            if (content) {
+                content.classList.remove('hidden');
+                content.classList.add('block');
+            }
+            
+            const btn = document.getElementById('btn-industry-' + id);
+            if (btn) {
+                btn.classList.remove('bg-teal/20', 'text-teal');
+                btn.classList.add('bg-teal', 'text-white');
+            }
+        }
+
+        /**
+         * Switches between the 4 main top-level tabs
+         * @param {string} tabId - ID of the tab content container ('tab-1' to 'tab-4')
+         */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-teal', 'shadow-md', 'font-semibold');
+                el.classList.add('bg-white/10', 'font-medium');
+            });
+
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white/10', 'font-medium');
+                activeBtn.classList.add('bg-teal', 'shadow-md', 'font-semibold');
+            }
+        }
+    </script>
+</body>
+</html>
